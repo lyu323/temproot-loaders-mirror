@@ -8,7 +8,7 @@ permissions:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - name: 下载官方 Release APK
@@ -22,6 +22,22 @@ jobs:
           dl Shark-en_2.6.2.apk https://github.com/kpgc10kai/Shark-en/releases/download/Shark-en_2.6.2/Shark-en_2.6.2.apk
           dl TimerRoot-ChilletsLab.apk https://github.com/MVN123123123123123/TimerRoot/releases/download/beta/ChilletsLab.apk
           dl RootMyS24-s24.apk https://github.com/NanoTurtle1145/root-my-s24/releases/download/v3.8.0-beta.359/RootMyS24-v3.8.0-beta.359-build359-s24.apk
+
+          # === 社区备份包与仓库内预置 APK（2026-12-15 全量） ===
+          dl GhostKey_1.2.0.apk "https://raw.githubusercontent.com/nmsglmg/temproot-tools-backup/main/CVE-2026-43499/GhostKey_1.2.0.apk"
+          dl GhostLock-release.apk "https://raw.githubusercontent.com/nmsglmg/temproot-tools-backup/main/CVE-2026-43499/GhostLock-release.apk"
+          dl KSuRoot-4.1.2.apk "https://raw.githubusercontent.com/nmsglmg/temproot-tools-backup/main/CVE-2026-43499/KSuRoot-4.1.2.apk"
+          dl GhostLock-gb.apk "https://raw.githubusercontent.com/nmsglmg/temproot-tools-backup/main/CVE-2026-43499/GhostLock(%E6%94%B9%E7%89%88)(1).apk.1"
+          dl GhostLock-PD2118.apk "https://raw.githubusercontent.com/nmsglmg/temproot-tools-backup/main/CVE-2026-43499/Ghostlock%20PD2118_0.6.1-pd2118.apk.1"
+          dl AAA-临时ROOT-2.1.apk "https://raw.githubusercontent.com/nmsglmg/temproot-tools-backup/main/CVE-2026-43284/AAA-%E4%B8%B4%E6%97%B6ROOT-2.1-release.apk"
+          dl DirtyFragX-v2.0.0.apk "https://raw.githubusercontent.com/nmsglmg/temproot-tools-backup/main/CVE-2026-98260/DirtyFragX-v2.0.0.apk"
+          dl 白鹿提权助手_20.0.apk "https://raw.githubusercontent.com/nmsglmg/temproot-tools-backup/main/CVE-2026-98260/%E7%99%BD%E9%B9%BF%E6%8F%90%E6%9D%83%E5%8A%A9%E6%89%8B_20.0.apk"
+          dl SukiSU_Nova.apk "https://raw.githubusercontent.com/nmsglmg/temproot-tools-backup/main/CVE-2026-98260/SukiSU%20Nova.apk"
+          dl uhidroot-v1.3.1.apk "https://raw.githubusercontent.com/nmsglmg/temproot-tools-backup/main/CVE-99491%20%20cve-98499/uhidroot-v1.3.1-arm64-v8a-release.apk"
+          dl LkyRT-1.6.0.apk "https://raw.githubusercontent.com/whz52skw/lkyrt/main/release/LkyRT-1.6.0-debug.apk"
+          dl PicoBox.apk "https://raw.githubusercontent.com/dounx/pico-box/main/dist/PicoBox.apk"
+          dl JANUS-K90-1.8.1.apk "https://raw.githubusercontent.com/mingzun09/k90-cve-2026-99491/main/k90/apk/JANUS-K90-1.8.1.apk"
+          dl GTPro-TempRoot.apk "https://github.com/xiaoyuyu6420/GTPro-TempRoot/releases/latest/download/GTPro-TempRoot-v1.0.apk"
           echo "=== 校验"
           cd loaders
           for f in *.apk; do printf "%s  %s  %s\n" "$f" "$(stat -c%s "$f")" "$(sha256sum "$f" | cut -d' ' -f1)"; done | tee SHA256SUMS.txt
